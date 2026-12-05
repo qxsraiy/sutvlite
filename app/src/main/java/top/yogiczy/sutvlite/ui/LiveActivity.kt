@@ -132,6 +132,8 @@ open class LiveActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
         super.onCreate(savedInstanceState)
+        // 直播期间禁止系统自动息屏 (老盒子/电视待机屏保会掐断画面)
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         instanceCount++
         Logx.mark("LiveActivity.onCreate 实例数=$instanceCount")
         buildUi()
